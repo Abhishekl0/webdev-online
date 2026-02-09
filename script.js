@@ -24,11 +24,11 @@
 
 
 // // console.log(img.src);
-// // // img.src = "image2.jpg"; 
+// // // img.src = "image2.jpg";
 
 
-// // console.log(text);              
-// // console.log(text.firstChild);   
+// // console.log(text);
+// // console.log(text.firstChild);
 
 
 // // styleText.style.color = "blue";
@@ -55,7 +55,7 @@
 // //     console.event.log(event.srcElement[1].value)
 // //     console.log(event)
 // //     console.log("Form submitted");
-    
+
 // // })
 
 
@@ -165,7 +165,7 @@
 // //     li.appendChild(deleteButton)
 // //     list.appendChild(li)
 // //     studentName.value=""
-// // })  
+// // })
 
 
 
@@ -177,7 +177,7 @@
 // //     setTimeout(()=>{
 // //         console.log("hello student")
 // //         print()
-// //     },2000) 
+// //     },2000)
 // // }
 
 // // greet(print)
@@ -195,7 +195,7 @@
 
 // //         setTimeout(()=>{
 // //         console.log("going to the playground ")
-        
+
 // //             },1000)
 // //     },3000)
 // // },5000)
@@ -214,7 +214,7 @@
 //         console.log("dinner done ");
 //         callback();
 
-    
+
 //     },4000)
 // }
 
@@ -243,18 +243,124 @@
 //             reject("homework not done")
 //         }
 
-        
-        
+
+
 //     },3000);
 
 // })
 
 // p.then((msg)=>{
 //     console.log(msg)
-
-
 // }).catch((error)=>{
 //     console.log(error)
 // })
 
-//
+
+
+// function doHomework() {
+//     const p = new Promise((resolve, reject) => {
+//         setTimeout(() => {
+//             let done = true;
+//             if (done) {
+//                 console.log("homework complete")
+//                 resolve("homework done !!")
+//             }
+//             else {
+//                 reject("homework not done")
+//             }
+//         }, 2000,)
+//     })
+//     return p;
+// }
+
+// function eatDinner() {
+//     const p = new Promise((resolve, reject) => {
+//         setTimeout(() => {
+//             let done = true;
+//             if (done) {
+//                 console.log("dinner complete")
+//                 resolve("dinner done !!")
+//             }
+//             else {
+//                 reject("dinner not done")
+//             }
+//         }, 2000,)
+//     })
+//     return p;
+// }
+
+// function gotoPlayground() {
+//     const p = new Promise((resolve, reject) => {
+//         setTimeout(() => {
+//             let done = true;
+//             if (done) {
+//                 console.log("went to pg")
+//                 resolve("pg time")
+//             }
+//             else {
+//                 reject("not allowed")
+//             }
+//         }, 2000,)
+//     })
+//     return p;
+// }
+
+
+// doHomework().then((data) => {
+//     console.log(data)
+//     return eatDinner()
+// }).then((data) => {
+//     console.log(data)
+//     return gotoPlayground()
+// }).then((data) => {
+//     console.log
+// })
+// .catch((error)=>{
+//     console.log(error)
+// }).finally(()=>{
+//     console.log("go to sleep")
+// })
+
+
+console.log("First line")
+setTimeout(() => {
+    console.log("inside timeout")
+}, 0);
+
+
+function orderfood() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log("food ordered")
+            resolve()
+        }, 2000);
+    })
+}
+
+
+function preparefood() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log("food prepared")
+            resolve()
+        }, 2000);
+    })
+}
+
+
+function deliverfood() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log("food delivered")
+            resolve()
+        }, 2000);
+    })
+}
+
+
+async function food() {
+    await orderfood()
+    await preparefood()
+    await deliverfood()
+    console.log("enjoy your food")
+}
